@@ -3,9 +3,9 @@ import { ArrowRight, Check, CheckCircle, Calendar, Group, LockOpen, Star, Ticket
 import Link from 'next/link';
 
 const FeaturePill = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
-  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 border border-slate-100 shadow-sm backdrop-blur-sm">
+  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 border border-slate-200/80">
     {icon}
-    <span>{text}</span>
+    <span className="text-xs">{text}</span>
   </div>
 );
 
@@ -98,10 +98,10 @@ export default function Home() {
             </Button>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-y-4 gap-x-6 mt-12 text-sm text-slate-500 font-medium">
-            <FeaturePill icon={<CheckCircle className="text-blue-600" />} text="Free for organizers" />
-            <FeaturePill icon={<Star className="text-amber-500" />} text="Setup in 2 minutes" />
-            <FeaturePill icon={<LockOpen className="text-indigo-500" />} text="No login required" />
+          <div className="flex flex-wrap justify-center gap-y-3 gap-x-4 mt-12 text-slate-500 font-medium">
+            <FeaturePill icon={<CheckCircle size={16} className="text-slate-500" />} text="Free for organizers" />
+            <FeaturePill icon={<Star size={16} className="text-slate-500" />} text="Setup in 2 minutes" />
+            <FeaturePill icon={<LockOpen size={16} className="text-slate-500" />} text="No login required" />
           </div>
         </div>
       </main>
