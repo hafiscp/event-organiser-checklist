@@ -7,7 +7,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <div className="flex flex-1 justify-center items-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight">Welcome to Event Compass</h1>
+          <h1 className="text-4xl font-bold tracking-tight">The "Zero-Chaos" Checklists for Events</h1>
           <p className="text-muted-foreground mt-2">Your personalized roadmap to a successful event.</p>
           <Button asChild className="mt-6">
             <Link href="/planner">
