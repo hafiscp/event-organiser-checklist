@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/utils';
-import { ArrowRight, CalendarToday, CheckCircle, EventBusy, Palette, Payments, Groups, TrendingUp, ReplayCircleFilled, School, Schedule, Update } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle, CalendarX, Palette, CreditCard, Users, TrendingUp, Repeat, School, CalendarClock, History } from 'lucide-react';
 
 const priorities = [
   { id: 'design', name: 'Design & Branding', icon: <Palette /> },
-  { id: 'revenue', name: 'Maximize Revenue', icon: <Payments /> },
-  { id: 'retention', name: 'Community Retention', icon: <Groups /> },
+  { id: 'revenue', name: 'Maximize Revenue', icon: <CreditCard /> },
+  { id: 'retention', name: 'Community Retention', icon: <Users /> },
   { id: 'profit', name: 'Profit Optimization', icon: <TrendingUp /> },
-  { id: 'recurring', name: 'Recurring Series', icon: <ReplayCircleFilled /> },
+  { id: 'recurring', name: 'Recurring Series', icon: <Repeat /> },
   { id: 'student', name: 'Student-Centric', icon: <School /> },
 ];
 
@@ -35,8 +35,6 @@ export default function PlannerPage() {
     if (value >= 10000) return '10,000+';
     return value.toString();
   }
-
-  const crowdSliderValue = crowd >= 10000 ? 100 : (crowd - 100) / (10000 - 100) * 100;
 
   return (
     <>
@@ -106,28 +104,28 @@ export default function PlannerPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
                   <label className="text-foreground text-sm font-medium leading-normal flex items-center gap-2">
-                    <CalendarToday className="text-primary" size={18} />
+                    <Calendar className="text-primary" size={18} />
                     Registration Opens
                   </label>
                   <Input type="date" className="h-11"/>
                 </div>
                 <div className="flex flex-col gap-2">
                   <label className="text-foreground text-sm font-medium leading-normal flex items-center gap-2">
-                    <EventBusy className="text-primary" size={18} />
+                    <CalendarX className="text-primary" size={18} />
                     Registration Closes
                   </label>
                   <Input type="date" className="h-11"/>
                 </div>
                 <div className="flex flex-col gap-2">
                   <label className="text-foreground text-sm font-medium leading-normal flex items-center gap-2">
-                    <Schedule className="text-primary" size={18} />
+                    <CalendarClock className="text-primary" size={18} />
                     Event Start
                   </label>
                   <Input type="datetime-local" className="h-11"/>
                 </div>
                 <div className="flex flex-col gap-2">
                   <label className="text-foreground text-sm font-medium leading-normal flex items-center gap-2">
-                    <Update className="text-primary" size={18} />
+                    <History className="text-primary" size={18} />
                     Event End
                   </label>
                   <Input type="datetime-local" className="h-11"/>
@@ -189,3 +187,5 @@ export default function PlannerPage() {
     </>
   );
 }
+
+    
