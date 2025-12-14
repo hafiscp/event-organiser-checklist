@@ -48,7 +48,7 @@ export function TaskCard({ task, onTaskToggle, isExpanded, onAccordionToggle }: 
             />
           </div>
           <AccordionTrigger asChild className="flex-1 p-0 hover:no-underline">
-            <>
+            <div className="flex flex-1 items-center justify-between">
               <div className="flex-1">
                   <h3
                     id={`label-${task.id}`}
@@ -65,12 +65,12 @@ export function TaskCard({ task, onTaskToggle, isExpanded, onAccordionToggle }: 
               </div>
               <ChevronDown
                 className={cn(
-                  "h-5 w-5 shrink-0 transition-transform duration-200",
+                  "h-5 w-5 shrink-0 transition-transform duration-200 ml-4",
                   isExpanded ? "rotate-180" : "",
                   isComplete ? "text-muted-foreground/70" : "text-primary"
                 )}
               />
-            </>
+            </div>
           </AccordionTrigger>
         </div>
 
