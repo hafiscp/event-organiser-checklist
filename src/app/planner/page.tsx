@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import Link from 'next/link';
 
 export default function PlannerPage() {
   const [registrationFixed, setRegistrationFixed] = useState(false);
@@ -98,9 +99,11 @@ export default function PlannerPage() {
               </div>
               
               <div className="pt-6">
-                <Button size="lg" className="w-full h-14 text-base font-bold shadow-lg shadow-blue-900/20 active:scale-[0.98]">
-                  <span>Continue</span>
-                  <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                <Button asChild size="lg" className="w-full h-14 text-base font-bold shadow-lg shadow-blue-900/20 active:scale-[0.98]">
+                  <Link href="/planner/priorities">
+                    <span>Continue</span>
+                    <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                  </Link>
                 </Button>
               </div>
 
