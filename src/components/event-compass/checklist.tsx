@@ -90,7 +90,10 @@ export function Checklist() {
   const handleAccordionToggle = (taskId: string) => {
     setExpandedAccordion(prev => (prev === taskId ? null : taskId));
   };
-
+  
+  if (categories.length === 0) {
+    return null;
+  }
 
   return (
     <>
