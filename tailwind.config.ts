@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Poppins', 'sans-serif'],
-        body: ['Poppins', 'sans-serif'],
-        headline: ['Poppins', 'sans-serif'],
+        display: ['Geist', 'sans-serif'],
+        body: ['Geist', 'sans-serif'],
+        headline: ['Geist', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

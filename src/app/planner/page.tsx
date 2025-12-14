@@ -27,22 +27,13 @@ export default function PlannerPage() {
         <div className="flex flex-col max-w-[1024px] w-full gap-8">
           {/* Progress & Hero */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-6 justify-between items-center">
-                <p className="text-muted-foreground text-sm font-medium leading-normal uppercase tracking-wider">Step 1 of 3</p>
-              </div>
-              <div className="rounded-full bg-secondary h-1.5 overflow-hidden">
-                <div className="h-full rounded-full bg-primary w-1/3 transition-all duration-500 ease-out"></div>
-              </div>
-              <p className="text-muted-foreground text-xs font-medium leading-normal">Event Setup</p>
-            </div>
             <div className="flex flex-col gap-2 pt-4">
               <h1 className="text-foreground text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Let's structure your event</h1>
               <p className="text-muted-foreground text-base font-normal leading-normal max-w-2xl">Tell us about your upcoming event to get a tailored execution plan and checklist.</p>
             </div>
           </div>
           
-          <form>
+          <form className="border rounded-xl p-6 bg-card">
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="event-name">Event Name</FieldLabel>
