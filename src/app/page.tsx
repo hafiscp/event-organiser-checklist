@@ -36,7 +36,7 @@ export default function Home() {
 
       <header className="w-full flex justify-between items-center px-6 py-5 md:px-12 fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-white/80 to-transparent backdrop-blur-[2px]">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-lg tracking-tight text-slate-800">MakeMyPass Event Checklist</span>
+          <span className="font-bold text-lg tracking-tight text-slate-800">Event Guide</span>
         </div>
       </header>
 
