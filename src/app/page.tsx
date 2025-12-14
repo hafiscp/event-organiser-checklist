@@ -32,36 +32,7 @@ export default function Home() {
     <div className="bg-surface text-text-main min-h-screen w-full overflow-x-hidden flex flex-col relative selection:bg-blue-100 selection:text-blue-900">
       
       {/* Background Decorations */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-blue-50/80 via-white to-white"></div>
-        <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-indigo-50/60 via-white to-white"></div>
-        <div className="absolute top-[15%] left-[20%] w-96 h-96 bg-blue-200/20 rounded-full blur-[100px] mix-blend-multiply"></div>
-        <div className="absolute bottom-[20%] right-[15%] w-[30rem] h-[30rem] bg-indigo-200/20 rounded-full blur-[100px] mix-blend-multiply"></div>
-        
-        <FloatingCard 
-          icon={<div className="w-10 h-10 bg-blue-50 text-blue-600 flex items-center justify-center rounded-xl"><Calendar/></div>}
-          title="w-24"
-          subtitle="w-16"
-          statusIcon={<Check className="text-green-500 text-2xl"/>}
-          className="top-[25%] left-[8%] animate-float rotate-[-6deg]"
-        />
-
-        <FloatingCard 
-          icon={<div className="w-10 h-10 bg-purple-50 text-purple-600 flex items-center justify-center rounded-xl"><Ticket/></div>}
-          title="w-28"
-          subtitle="w-12"
-          statusIcon={<Check className="text-green-500 text-2xl"/>}
-          className="bottom-[25%] left-[15%] animate-float-delayed rotate-[3deg]"
-        />
-        
-        <FloatingCard 
-          icon={<div className="w-10 h-10 bg-indigo-50 text-indigo-600 flex items-center justify-center rounded-xl"><Group/></div>}
-          title="w-20"
-          subtitle="w-14"
-          statusIcon={<CheckCircle className="text-slate-300 text-2xl"/>}
-          className="top-[30%] right-[10%] animate-float rotate-[6deg]"
-        />
-      </div>
+      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none bg-white" />
 
       <header className="w-full flex justify-between items-center px-6 py-5 md:px-12 fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-white/80 to-transparent backdrop-blur-[2px]">
         <div className="flex items-center gap-3">
