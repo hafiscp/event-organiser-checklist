@@ -60,7 +60,7 @@ export default function Home() {
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-4 items-center justify-center w-full">
-             <Button asChild size="lg" className="group relative font-semibold text-lg px-8 py-7 rounded-full transition-all duration-300 shadow-xl shadow-blue-500/20 hover:shadow-blue-600/30 hover:-translate-y-1 overflow-hidden w-full sm:w-auto">
+             <Button asChild size="lg" className="group relative font-semibold text-lg px-8 py-7 rounded-full transition-all duration-300 shadow-xl shadow-green-500/20 hover:shadow-green-600/30 hover:-translate-y-1 overflow-hidden w-full sm:w-auto">
                 <Link href="/planner">
                     <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
                     Guide Me

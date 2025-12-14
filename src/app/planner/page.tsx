@@ -177,7 +177,7 @@ export default function PlannerPage() {
           </div>
 
           <div className="sticky bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent pt-8 mt-4 flex justify-end">
-            <Button size="lg" className="w-full md:w-auto min-w-[300px] h-14 rounded-xl shadow-lg shadow-blue-900/20 transform hover:-translate-y-1">
+            <Button size="lg" className="w-full md:w-auto min-w-[300px] h-14 rounded-xl shadow-lg shadow-green-900/20 transform hover:-translate-y-1">
               <span className="mr-2">Create My Event Blueprint</span>
               <ArrowRight />
             </Button>
