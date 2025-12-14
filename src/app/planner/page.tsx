@@ -4,11 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import { Progress } from '@/components/ui/progress';
 
 export default function PlannerPage() {
-  const [registrationFixed, setRegistrationFixed] = useState(true);
-  const [eventDateFixed, setEventDateFixed] = useState(true);
+  const [registrationFixed, setRegistrationFixed] = useState(false);
+  const [eventDateFixed, setEventDateFixed] = useState(false);
 
   return (
     <>
@@ -62,12 +61,12 @@ export default function PlannerPage() {
                 {registrationFixed && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-2">
-                      <label className="text-sm font-medium">Registration Start Date</label>
-                      <Input className="h-12 text-sm" type="date" />
+                      <label className="text-sm font-medium">Registration Start Date & Time</label>
+                      <Input className="h-12 text-sm" type="datetime-local" />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label className="text-sm font-medium">Registration End Date <span className="text-muted-foreground text-xs font-normal">(Optional)</span></label>
-                      <Input className="h-12 text-sm" type="date" />
+                      <label className="text-sm font-medium">Registration End Date & Time <span className="text-muted-foreground text-xs font-normal">(Optional)</span></label>
+                      <Input className="h-12 text-sm" type="datetime-local" />
                     </div>
                   </div>
                 )}
