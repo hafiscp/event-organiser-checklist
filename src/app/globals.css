@@ -54,8 +54,11 @@
   * {
     @apply border-border;
   }
+  html {
+    font-size: 65%;
+  }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
   }
 }
