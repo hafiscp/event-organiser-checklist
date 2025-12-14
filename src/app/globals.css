@@ -61,11 +61,4 @@
     @apply bg-background text-foreground;
     font-family: 'Inter', sans-serif;
   }
-
-  ::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-      opacity: 0.6;
-      cursor: pointer;
-  }
 }
-
