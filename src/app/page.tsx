@@ -14,7 +14,7 @@ export default function Home() {
           </p>
           <Button asChild className="mt-6">
             <Link href="/planner">
-              Create My Event Blueprint
+              Guide Me
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
