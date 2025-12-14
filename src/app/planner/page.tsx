@@ -2,109 +2,137 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
-import { ArrowRight } from 'lucide-react';
-import { Field, FieldGroup, FieldLabel, FieldSet } from '@/components/ui/field';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-
+import { Progress } from '@/components/ui/progress';
 
 export default function PlannerPage() {
-  const [registrationFixed, setRegistrationFixed] = useState(false);
-  const [eventDateFixed, setEventDateFixed] = useState(false);
+  const [registrationFixed, setRegistrationFixed] = useState(true);
+  const [eventDateFixed, setEventDateFixed] = useState(true);
 
   return (
     <>
-      <header className="flex items-center justify-between whitespace-nowrap border-b border-border px-6 lg:px-10 py-3 bg-card sticky top-0 z-50">
-        <div className="flex items-center gap-3">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-ticket-icon lucide-ticket"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-          <span className="font-bold text-lg tracking-tight text-slate-800">Event Guide</span>
-        </div>
-        <Button variant="outline" size="sm">Help Center</Button>
-      </header>
-
-      <main className="flex-1 flex justify-center py-6 px-4 md:px-8 lg:px-40">
-        <div className="flex flex-col max-w-[1024px] w-full gap-8">
-          {/* Progress & Hero */}
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2 pt-4">
-              <h1 className="text-foreground text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Let's structure your event</h1>
-              <p className="text-muted-foreground text-base font-normal leading-normal max-w-2xl">Tell us about your upcoming event to get a tailored execution plan and checklist.</p>
+      <header className="w-full border-b border-solid border-border bg-[#111418]">
+        <div className="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1200px] mx-auto w-full">
+          <div className="flex items-center gap-4 text-white">
+            <div className="size-8 flex items-center justify-center text-primary">
+              <span className="material-symbols-outlined text-3xl">event_note</span>
             </div>
+            <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em]">MakeMyPass Blueprint</h2>
           </div>
-          
-          <div className="border rounded-xl bg-card">
-            <form className="p-6">
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="event-name">Event Name</FieldLabel>
-                  <Input id="event-name" placeholder="e.g. Tech Conference 2024" type="text" />
-                </Field>
+          <div className="flex gap-2">
+            <Button variant="secondary" className='bg-[#283039] hover:bg-[#3b4754]'>Login</Button>
+          </div>
+        </div>
+      </header>
+      
+      <main className="flex-1 flex flex-col items-center justify-start py-8 px-4 sm:px-6 lg:px-8 w-full">
+        <div className="w-full max-w-[720px] flex flex-col gap-6">
 
-                <Field>
-                  <FieldLabel htmlFor="crowd-size">Estimated crowd</FieldLabel>
-                  <Select>
-                    <SelectTrigger id="crowd-size">
-                      <SelectValue placeholder="Select crowd size" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="<100">less than 100</SelectItem>
-                      <SelectItem value="100-200">upto 200</SelectItem>
-                      <SelectItem value="200-500">upto 500</SelectItem>
-                      <SelectItem value="500-1000">upto 1000</SelectItem>
-                      <SelectItem value="1000+">1000+</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between items-end">
+              <p className="text-primary text-sm font-medium uppercase tracking-wider">Step 1 of 3</p>
+              <p className="text-muted-foreground text-sm font-medium">Basics</p>
+            </div>
+            <Progress value={33} className="h-2 rounded-full bg-[#3b4754]" />
+          </div>
 
-                <FieldSet>
-                  <Field orientation="horizontal" className="items-center">
-                    <FieldLabel>Registration Dates Fixed?</FieldLabel>
-                    <Switch checked={registrationFixed} onCheckedChange={setRegistrationFixed} />
-                  </Field>
-                  {registrationFixed && (
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <Field>
-                        <FieldLabel htmlFor="registration-opens">Registration Opens</FieldLabel>
-                        <Input id="registration-opens" type="date" />
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="registration-closes">Registration Closes</FieldLabel>
-                        <Input id="registration-closes" type="date" />
-                      </Field>
-                    </div>
-                  )}
-                </FieldSet>
+          <div className="flex flex-col gap-2 pt-4">
+            <h1 className="text-3xl md:text-4xl font-black leading-tight tracking-tight">Event Blueprint Setup</h1>
+            <p className="text-muted-foreground text-base md:text-lg font-normal leading-relaxed">
+              Tell us a little about your event so we can build the perfect checklist for you.
+            </p>
+          </div>
 
-                <FieldSet>
-                  <Field orientation="horizontal" className="items-center">
-                    <FieldLabel>Event Date fixed?</FieldLabel>
-                    <Switch checked={eventDateFixed} onCheckedChange={setEventDateFixed} />
-                  </Field>
+          <div className="bg-card/50 border border-border/50 rounded-xl p-6 md:p-8 shadow-xl backdrop-blur-sm">
+            <form className="flex flex-col gap-8" onSubmit={(e) => e.preventDefault()}>
 
-                  {eventDateFixed && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                       <Field>
-                        <FieldLabel htmlFor="event-start">Event Start</FieldLabel>
-                        <Input id="event-start" type="datetime-local"/>
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="event-end">Event End</FieldLabel>
-                        <Input id="event-end" type="datetime-local"/>
-                      </Field>
-                    </div>
-                  )}
-                </FieldSet>
-
-                <div className="sticky bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent pt-8 mt-4 flex justify-end">
-                  <Button size="lg" className="w-full md:w-auto min-w-[300px] h-14 rounded-xl shadow-lg shadow-green-900/20 transform hover:-translate-y-1">
-                    <span className="mr-2">Navigate to next step</span>
-                    <ArrowRight />
-                  </Button>
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-semibold uppercase tracking-wide" htmlFor="event-name">Event Name</label>
+                  <Input className="h-14 placeholder:text-muted-foreground/50 px-4 text-base" id="event-name" placeholder="e.g., Global Tech Summit 2024" type="text" />
                 </div>
-              </FieldGroup>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-semibold uppercase tracking-wide" htmlFor="crowd-size">Estimated Crowd</label>
+                  <div className="relative">
+                    <Select>
+                      <SelectTrigger className="h-14 px-4 text-base" id="crowd-size">
+                        <SelectValue placeholder="Select crowd size" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="<100">Less than 100</SelectItem>
+                        <SelectItem value="100-200">Up to 200</SelectItem>
+                        <SelectItem value="200-500">Up to 500</SelectItem>
+                        <SelectItem value="1000+">1000+</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="h-px bg-border/50 w-full my-2"></div>
+
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="text-base font-semibold">Registration Dates Fixed?</span>
+                    <span className="text-muted-foreground text-sm">Do you know when ticket sales start?</span>
+                  </div>
+                  <Switch checked={registrationFixed} onCheckedChange={setRegistrationFixed} />
+                </div>
+                
+                {registrationFixed && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium">Registration Start Date</label>
+                      <Input className="h-12 text-sm" type="date" />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium">Registration End Date <span className="text-muted-foreground text-xs font-normal">(Optional)</span></label>
+                      <Input className="h-12 text-sm" type="date" />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="h-px bg-border/50 w-full my-2"></div>
+              
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="text-base font-semibold">Event Date Fixed?</span>
+                    <span className="text-muted-foreground text-sm">Have you finalized the event schedule?</span>
+                  </div>
+                  <Switch checked={eventDateFixed} onCheckedChange={setEventDateFixed} />
+                </div>
+                
+                {eventDateFixed && (
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium">Event Start Date & Time</label>
+                      <Input className="h-12 text-sm" type="datetime-local" />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium">Event End Date & Time</label>
+                      <Input className="h-12 text-sm" type="datetime-local" />
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              <div className="pt-6">
+                <Button size="lg" className="w-full h-14 text-base font-bold shadow-lg shadow-blue-900/20 active:scale-[0.98]">
+                  <span>Generate Blueprint & Continue</span>
+                  <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                </Button>
+              </div>
+
             </form>
           </div>
+
+          <p className="text-center text-muted-foreground text-xs pb-8">
+            By continuing, you agree to MakeMyPass's <a className="underline hover:text-white transition-colors" href="#">Terms of Service</a> and <a className="underline hover:text-white transition-colors" href="#">Privacy Policy</a>.
+          </p>
         </div>
       </main>
     </>
