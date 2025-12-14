@@ -12,30 +12,22 @@ export default function PlannerPage() {
 
   return (
     <>
-      <header className="w-full border-b border-solid border-border bg-[#111418]">
+      <header className="w-full border-b border-solid border-border bg-card">
         <div className="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1200px] mx-auto w-full">
-          <div className="flex items-center gap-4 text-white">
+          <div className="flex items-center gap-4 text-foreground">
             <div className="size-8 flex items-center justify-center text-primary">
               <span className="material-symbols-outlined text-3xl">event_note</span>
             </div>
-            <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em]">MakeMyPass Blueprint</h2>
+            <h2 className="text-foreground text-lg font-bold leading-tight tracking-[-0.015em]">MakeMyPass Blueprint</h2>
           </div>
           <div className="flex gap-2">
-            <Button variant="secondary" className='bg-[#283039] hover:bg-[#3b4754]'>Login</Button>
+            <Button variant="secondary">Login</Button>
           </div>
         </div>
       </header>
       
       <main className="flex-1 flex flex-col items-center justify-start py-8 px-4 sm:px-6 lg:px-8 w-full">
         <div className="w-full max-w-[720px] flex flex-col gap-6">
-
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between items-end">
-              <p className="text-primary text-sm font-medium uppercase tracking-wider">Step 1 of 3</p>
-              <p className="text-muted-foreground text-sm font-medium">Basics</p>
-            </div>
-            <Progress value={33} className="h-2 rounded-full bg-[#3b4754]" />
-          </div>
 
           <div className="flex flex-col gap-2 pt-4">
             <h1 className="text-3xl md:text-4xl font-black leading-tight tracking-tight">Event Blueprint Setup</h1>
@@ -122,7 +114,7 @@ export default function PlannerPage() {
               
               <div className="pt-6">
                 <Button size="lg" className="w-full h-14 text-base font-bold shadow-lg shadow-blue-900/20 active:scale-[0.98]">
-                  <span>Generate Blueprint & Continue</span>
+                  <span>Continue</span>
                   <span className="material-symbols-outlined text-xl">arrow_forward</span>
                 </Button>
               </div>
@@ -131,7 +123,7 @@ export default function PlannerPage() {
           </div>
 
           <p className="text-center text-muted-foreground text-xs pb-8">
-            By continuing, you agree to MakeMyPass's <a className="underline hover:text-white transition-colors" href="#">Terms of Service</a> and <a className="underline hover:text-white transition-colors" href="#">Privacy Policy</a>.
+            By continuing, you agree to MakeMyPass's <a className="underline hover:text-foreground transition-colors" href="#">Terms of Service</a> and <a className="underline hover:text-foreground transition-colors" href="#">Privacy Policy</a>.
           </p>
         </div>
       </main>
