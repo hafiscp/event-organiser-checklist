@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { ArrowRight, Calendar, CheckCircle, CalendarX, Palette, CreditCard, Users, TrendingUp, Repeat, School, CalendarClock, History } from 'lucide-react';
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from '@/components/ui/field';
+import { ArrowRight } from 'lucide-react';
+import { Field, FieldGroup, FieldLabel, FieldSet } from '@/components/ui/field';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 
@@ -33,76 +33,78 @@ export default function PlannerPage() {
             </div>
           </div>
           
-          <form className="border rounded-xl p-6 bg-card">
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="event-name">Event Name</FieldLabel>
-                <Input id="event-name" placeholder="e.g. Tech Conference 2024" type="text" />
-              </Field>
-
-              <Field>
-                <FieldLabel htmlFor="crowd-size">Estimated crowd</FieldLabel>
-                <Select>
-                  <SelectTrigger id="crowd-size">
-                    <SelectValue placeholder="Select crowd size" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="<100">less than 100</SelectItem>
-                    <SelectItem value="100-200">upto 200</SelectItem>
-                    <SelectItem value="200-500">upto 500</SelectItem>
-                    <SelectItem value="500-1000">upto 1000</SelectItem>
-                    <SelectItem value="1000+">1000+</SelectItem>
-                  </SelectContent>
-                </Select>
-              </Field>
-
-              <FieldSet>
-                <Field orientation="horizontal" className="items-center">
-                  <FieldLabel>Registration Dates Fixed?</FieldLabel>
-                  <Switch checked={registrationFixed} onCheckedChange={setRegistrationFixed} />
-                </Field>
-                {registrationFixed && (
-                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Field>
-                      <FieldLabel htmlFor="registration-opens">Registration Opens</FieldLabel>
-                      <Input id="registration-opens" type="date" />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="registration-closes">Registration Closes</FieldLabel>
-                      <Input id="registration-closes" type="date" />
-                    </Field>
-                  </div>
-                )}
-              </FieldSet>
-
-              <FieldSet>
-                <Field orientation="horizontal" className="items-center">
-                  <FieldLabel>Event Date fixed?</FieldLabel>
-                  <Switch checked={eventDateFixed} onCheckedChange={setEventDateFixed} />
+          <div className="border rounded-xl bg-card">
+            <form className="p-6">
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="event-name">Event Name</FieldLabel>
+                  <Input id="event-name" placeholder="e.g. Tech Conference 2024" type="text" />
                 </Field>
 
-                {eventDateFixed && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                     <Field>
-                      <FieldLabel htmlFor="event-start">Event Start</FieldLabel>
-                      <Input id="event-start" type="datetime-local"/>
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="event-end">Event End</FieldLabel>
-                      <Input id="event-end" type="datetime-local"/>
-                    </Field>
-                  </div>
-                )}
-              </FieldSet>
+                <Field>
+                  <FieldLabel htmlFor="crowd-size">Estimated crowd</FieldLabel>
+                  <Select>
+                    <SelectTrigger id="crowd-size">
+                      <SelectValue placeholder="Select crowd size" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="<100">less than 100</SelectItem>
+                      <SelectItem value="100-200">upto 200</SelectItem>
+                      <SelectItem value="200-500">upto 500</SelectItem>
+                      <SelectItem value="500-1000">upto 1000</SelectItem>
+                      <SelectItem value="1000+">1000+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
 
-              <div className="sticky bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent pt-8 mt-4 flex justify-end">
-                <Button size="lg" className="w-full md:w-auto min-w-[300px] h-14 rounded-xl shadow-lg shadow-green-900/20 transform hover:-translate-y-1">
-                  <span className="mr-2">Navigate to next step</span>
-                  <ArrowRight />
-                </Button>
-              </div>
-            </FieldGroup>
-          </form>
+                <FieldSet>
+                  <Field orientation="horizontal" className="items-center">
+                    <FieldLabel>Registration Dates Fixed?</FieldLabel>
+                    <Switch checked={registrationFixed} onCheckedChange={setRegistrationFixed} />
+                  </Field>
+                  {registrationFixed && (
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Field>
+                        <FieldLabel htmlFor="registration-opens">Registration Opens</FieldLabel>
+                        <Input id="registration-opens" type="date" />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="registration-closes">Registration Closes</FieldLabel>
+                        <Input id="registration-closes" type="date" />
+                      </Field>
+                    </div>
+                  )}
+                </FieldSet>
+
+                <FieldSet>
+                  <Field orientation="horizontal" className="items-center">
+                    <FieldLabel>Event Date fixed?</FieldLabel>
+                    <Switch checked={eventDateFixed} onCheckedChange={setEventDateFixed} />
+                  </Field>
+
+                  {eventDateFixed && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                       <Field>
+                        <FieldLabel htmlFor="event-start">Event Start</FieldLabel>
+                        <Input id="event-start" type="datetime-local"/>
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="event-end">Event End</FieldLabel>
+                        <Input id="event-end" type="datetime-local"/>
+                      </Field>
+                    </div>
+                  )}
+                </FieldSet>
+
+                <div className="sticky bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent pt-8 mt-4 flex justify-end">
+                  <Button size="lg" className="w-full md:w-auto min-w-[300px] h-14 rounded-xl shadow-lg shadow-green-900/20 transform hover:-translate-y-1">
+                    <span className="mr-2">Navigate to next step</span>
+                    <ArrowRight />
+                  </Button>
+                </div>
+              </FieldGroup>
+            </form>
+          </div>
         </div>
       </main>
     </>
