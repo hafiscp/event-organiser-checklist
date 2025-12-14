@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Check, CheckCircle, Calendar, Group, LockOpen, Star, Ticket } from 'lucide-react';
+import { ArrowRight, CheckCircle, LockOpen, Star } from 'lucide-react';
 import Link from 'next/link';
 
 const FeaturePill = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
@@ -36,6 +36,7 @@ export default function Home() {
 
       <header className="w-full flex justify-between items-center px-6 py-5 md:px-12 fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-white/80 to-transparent backdrop-blur-[2px]">
         <div className="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-ticket-icon lucide-ticket"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
           <span className="font-bold text-lg tracking-tight text-slate-800">Event Guide</span>
         </div>
       </header>
