@@ -7,7 +7,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <div className="flex flex-1 justify-center items-center">
         <div className="text-center max-w-2xl mx-auto px-4">
-          <h1 className="text-4xl font-bold tracking-tight">The "Zero-Chaos" Checklists for Events</h1>
+          <h1 className="text-4xl font-bold tracking-tight">Zero Chaos at Events Organising</h1>
           <p className="text-muted-foreground mt-4">
             Planning an event involves a thousand moving parts. We’ve organized them all into one master workflow.
             Ensure nothing falls through the cracks—from Ticket Sales to Event ROI.
