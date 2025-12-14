@@ -81,7 +81,7 @@ export default function Home() {
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] md:leading-[1.15]">
             Zero Chaos at <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-indigo-600">Events Organising</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-br from-green-400 to-green-600">Events Organising</span>
           </h1>
           
           <p className="text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto">
