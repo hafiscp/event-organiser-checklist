@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { PriorityCard } from './_components/priority-card';
 import { Badge } from '@/components/ui/badge';
-import { X } from 'lucide-react';
+import { X, ArrowUp, ArrowDown } from 'lucide-react';
 import Link from 'next/link';
 
 const ALL_PRIORITIES = [
@@ -25,6 +25,17 @@ export default function PrioritiesPage() {
         ? prev.filter((p) => p !== priority)
         : [...prev, priority]
     );
+  };
+
+  const movePriority = (index: number, direction: 'up' | 'down') => {
+    const newPriorities = [...selectedPriorities];
+    const newIndex = direction === 'up' ? index - 1 : index + 1;
+    if (newIndex >= 0 && newIndex < newPriorities.length) {
+      const temp = newPriorities[index];
+      newPriorities[index] = newPriorities[newIndex];
+      newPriorities[newIndex] = temp;
+      setSelectedPriorities(newPriorities);
+    }
   };
 
   const availablePriorities = ALL_PRIORITIES.filter(
@@ -51,9 +62,17 @@ export default function PrioritiesPage() {
                     <div key={priority} className="flex items-center gap-4 p-4 rounded-lg bg-secondary border">
                       <Badge variant="default" className="text-lg">{index + 1}</Badge>
                       <span className="font-semibold text-lg flex-1">{priority}</span>
-                      <Button variant="ghost" size="icon" onClick={() => togglePriority(priority)}>
-                        <X className="h-5 w-5" />
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        <Button variant="ghost" size="icon" onClick={() => movePriority(index, 'up')} disabled={index === 0}>
+                          <ArrowUp className="h-5 w-5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => movePriority(index, 'down')} disabled={index === selectedPriorities.length - 1}>
+                          <ArrowDown className="h-5 w-5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => togglePriority(priority)}>
+                          <X className="h-5 w-5" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
