@@ -12,20 +12,6 @@ export default function PlannerPage() {
 
   return (
     <>
-      <header className="w-full border-b border-solid border-border bg-card">
-        <div className="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1200px] mx-auto w-full">
-          <div className="flex items-center gap-4 text-foreground">
-            <div className="size-8 flex items-center justify-center text-primary">
-              <span className="material-symbols-outlined text-3xl">event_note</span>
-            </div>
-            <h2 className="text-foreground text-lg font-bold leading-tight tracking-[-0.015em]">MakeMyPass Blueprint</h2>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="secondary">Login</Button>
-          </div>
-        </div>
-      </header>
-      
       <main className="flex-1 flex flex-col items-center justify-start py-8 px-4 sm:px-6 lg:px-8 w-full">
         <div className="w-full max-w-[720px] flex flex-col gap-6">
 
